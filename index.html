@@ -175,11 +175,71 @@
       <div class="wrap two-col">
         <div>
           <h2>RSVP</h2>
-          <!-- ✏️ EDIT: when your form is ready, swap the disabled button for:
-               <a class="btn" href="YOUR-FORM-LINK" target="_blank" rel="noopener">RSVP Now</a> -->
-          <p>RSVPs open with the formal invitation. You'll tell us if you're coming, your meal choice, any dietary needs, and a song request.</p>
-          <button class="btn" disabled>Opening soon</button>
+          <!-- ✏️ EDIT: open/close RSVPs and set meal options in script.js (the RSVP block at the top) -->
           <p>Please RSVP by <strong>Sunday, May 2, 2027</strong>.</p>
+
+          <div id="rsvp-closed">
+            <p>RSVPs open with the formal invitation. You'll tell us if you're coming, your meal choice, any dietary needs, and a song request.</p>
+            <button class="btn" disabled>Opening soon</button>
+          </div>
+
+          <form id="rsvp-form" class="rsvp-form" hidden>
+            <p>Fill this out once for everyone named on your invitation.</p>
+
+            <label class="field">
+              <span>Your full name</span>
+              <input name="name" required autocomplete="name" maxlength="120" />
+            </label>
+
+            <fieldset class="field">
+              <legend>Will you be joining us?</legend>
+              <label class="choice"><input type="radio" name="attending" value="Joyfully accepts" required /> Joyfully accepts</label>
+              <label class="choice"><input type="radio" name="attending" value="Regretfully declines" /> Regretfully declines</label>
+            </fieldset>
+
+            <fieldset id="rsvp-coming" class="plain" hidden disabled>
+              <fieldset class="field">
+                <legend>Your meal</legend>
+                <div class="meals" data-name="meal"></div>
+              </fieldset>
+
+              <label class="field">
+                <span>Second guest's full name <em>(only if named on your invitation)</em></span>
+                <input name="guest2" maxlength="120" />
+              </label>
+
+              <fieldset id="guest2-meal" class="field" hidden disabled>
+                <legend>Their meal</legend>
+                <div class="meals" data-name="guest2_meal"></div>
+              </fieldset>
+
+              <label class="field">
+                <span>Allergies or dietary needs</span>
+                <input name="dietary" maxlength="300" />
+              </label>
+
+              <label class="field">
+                <span>A song that'll get you dancing</span>
+                <input name="song" maxlength="200" />
+              </label>
+            </fieldset>
+
+            <label class="field">
+              <span>Anything else? <em>(optional)</em></span>
+              <textarea name="message" rows="3" maxlength="1000"></textarea>
+            </label>
+
+            <!-- hidden from people; catches spam bots -->
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <button class="btn" type="submit">Send RSVP</button>
+            <p class="rsvp-status" id="rsvp-status" role="status"></p>
+          </form>
+
+          <div id="rsvp-thanks" class="rsvp-thanks" hidden>
+            <p class="hand" id="rsvp-thanks-title"></p>
+            <p id="rsvp-thanks-text"></p>
+          </div>
         </div>
         <div id="registry">
           <h2>Registry</h2>

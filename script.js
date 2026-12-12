@@ -9,6 +9,17 @@ const WEDDING = {
   details: "Six years married, and it's finally time to celebrate! Details: https://treyandmichelyn.com",
 };
 
+// ✏️ EDIT: RSVP settings.
+//   open:     false = shows "Opening soon"; true = shows the form to everyone.
+//             (Preview it anytime at https://treyandmichelyn.com/?rsvp=preview#rsvp)
+//   sheetUrl: the Google Apps Script "Web app" URL that saves answers to your Sheet.
+//   meals:    the meal choices guests pick from.
+const RSVP = {
+  open: false,
+  sheetUrl: "",
+  meals: ["Meal option 1", "Meal option 2", "Meal option 3"],
+};
+
 const $ = (id) => document.getElementById(id);
 
 // ---------- Countdown ----------
@@ -66,3 +77,66 @@ $("add-ics").addEventListener("click", () => {
   a.click();
   URL.revokeObjectURL(a.href);
 });
+
+// ---------- RSVP ----------
+const preview = new URLSearchParams(location.search).get("rsvp") === "preview";
+if (RSVP.open || preview) {
+  const form = $("rsvp-form");
+  const coming = $("rsvp-coming");
+  const guest2Meal = $("guest2-meal");
+  const status = $("rsvp-status");
+  $("rsvp-closed").hidden = true;
+  form.hidden = false;
+
+  // Build the meal choices from the list above.
+  form.querySelectorAll(".meals").forEach((box) => {
+    RSVP.meals.forEach((meal, i) => {
+      const label = document.createElement("label");
+      label.className = "choice";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = box.dataset.name;
+      input.value = meal;
+      input.required = i === 0;
+      label.append(input, " " + meal);
+      box.append(label);
+    });
+  });
+
+  // Only ask about meals etc. for guests who are coming;
+  // only ask for a second meal once a second name is typed.
+  const show = (el, on) => { el.hidden = !on; el.disabled = !on; };
+  form.addEventListener("input", () => {
+    show(coming, form.attending.value === "Joyfully accepts");
+    show(guest2Meal, form.guest2.value.trim() !== "");
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const button = form.querySelector("button[type=submit]");
+    const data = new URLSearchParams(new FormData(form));
+    const accepted = form.attending.value === "Joyfully accepts";
+
+    if (!RSVP.sheetUrl) {
+      status.textContent = "Preview only: the form isn't connected to the Google Sheet yet, so this wasn't saved.";
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      await fetch(RSVP.sheetUrl, { method: "POST", mode: "no-cors", body: data });
+    } catch {
+      button.disabled = false;
+      status.textContent = "Something went wrong. Please check your connection and try again, or text Trey or Michelyn.";
+      return;
+    }
+    form.hidden = true;
+    $("rsvp-thanks-title").textContent = accepted ? "Yay! See you there ♡" : "We'll miss you ♡";
+    $("rsvp-thanks-text").textContent = accepted
+      ? "Thank you for your RSVP. We can't wait to celebrate with you on June 5."
+      : "Thank you for letting us know. You'll be with us in spirit.";
+    $("rsvp-thanks").hidden = false;
+    $("rsvp-thanks").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}

@@ -227,6 +227,32 @@ h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); font-size: 
 .checklist li::before { content: "♡"; position: absolute; left: 0; color: var(--rust); }
 #rsvp .tba { display: block; margin-top: 1rem; }
 
+/* ---------- RSVP form ---------- */
+.rsvp-form { margin-top: 0.5rem; }
+.rsvp-form fieldset { border: 0; min-width: 0; }
+.field { display: block; margin-bottom: 1.3rem; }
+.field > span, .field > legend {
+  display: block; margin-bottom: 0.4rem;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
+}
+.field em { font-style: normal; text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 400; }
+.field input:not([type="radio"]), .field textarea {
+  width: 100%; padding: 0.7rem 0.85rem;
+  font: inherit; font-size: 1rem; color: var(--ink);
+  background: var(--paper); border: 1px solid rgba(38, 43, 40, 0.25); border-radius: 0;
+}
+.field textarea { resize: vertical; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--rust); outline-offset: 1px; border-color: var(--rust); }
+.choice { display: flex; align-items: center; gap: 0.6rem; padding: 0.2rem 0; cursor: pointer; }
+.choice input { accent-color: var(--rust); width: 1.1rem; height: 1.1rem; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.rsvp-status { margin-top: 0.8rem; color: var(--rust); min-height: 1.5em; }
+.rsvp-thanks {
+  padding: 1.8rem 1.6rem; background: var(--paper) var(--noise);
+  border-top: 3px solid var(--rust); box-shadow: 0 8px 20px rgba(30, 40, 30, 0.08);
+}
+.rsvp-thanks .hand { font-size: 2rem; margin-bottom: 0.4rem; }
+
 .faq details { border-bottom: 1px solid rgba(38, 43, 40, 0.15); padding: 1.1rem 0; }
 .faq summary {
   cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem;
