@@ -16,7 +16,7 @@ const WEDDING = {
 //   meals:    the meal choices guests pick from.
 const RSVP = {
   open: false,
-  sheetUrl: "",
+  sheetUrl: "https://script.google.com/macros/s/AKfycbydL-q2wwtdheF6exxtqCJBRObQMo0bhGYSUiCP7xKWqenF5oaQ83pRkpsIBWPrcrM/exec",
   meals: ["Meal option 1", "Meal option 2", "Meal option 3"],
 };
 
