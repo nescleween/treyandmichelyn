@@ -50,6 +50,10 @@ g.searchParams.set("location", WEDDING.location);
 g.searchParams.set("details", WEDDING.details);
 $("add-google").href = g.toString();
 
+// ---------- Scroll hint: fades out once they start scrolling ----------
+const cue = document.querySelector(".scroll-cue");
+addEventListener("scroll", () => cue.classList.toggle("gone", scrollY > 80), { passive: true });
+
 // ---------- RSVP ----------
 // ?rsvp=yes / ?rsvp=no (from the email) pre-picks the answer.
 const fromLink = new URLSearchParams(location.search).get("rsvp");
