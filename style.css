@@ -43,7 +43,7 @@ a { color: var(--rust); }
 .nav-mark span { color: var(--rust); padding: 0 0.15em; }
 .nav-links {
   display: flex; gap: 1.4rem; overflow-x: auto; scrollbar-width: none;
-  margin-left: auto;
+  margin-left: auto; min-width: 0;
 }
 .nav-links::-webkit-scrollbar { display: none; }
 .nav-links a {
@@ -53,6 +53,13 @@ a { color: var(--rust); }
   transition: color 0.2s, border-color 0.2s;
 }
 .nav-links a:hover { color: var(--rust); border-color: var(--rust); }
+.nav-rsvp {
+  flex-shrink: 0;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  text-decoration: none; background: var(--rust); color: var(--paper);
+  padding: 0.5rem 1.1rem; transition: background 0.2s;
+}
+.nav-rsvp:hover { background: var(--rust-dark); }
 
 /* ---------- Shared bits ---------- */
 .paper { background: var(--paper) var(--noise); }
@@ -98,6 +105,8 @@ h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); font-size: 
 .btn:hover { background: var(--rust-dark); border-color: var(--rust-dark); }
 .btn-ghost { background: transparent; color: var(--rust); }
 .btn-ghost:hover { color: var(--paper); }
+.btn-big { font-size: 0.9rem; font-weight: 600; padding: 1.05rem 2.4rem; }
+.btn-block { display: block; width: 100%; }
 .btn:disabled { background: transparent; color: var(--muted); border-color: rgba(38, 43, 40, 0.25); cursor: default; }
 
 /* ---------- Polaroid ---------- */
@@ -228,6 +237,16 @@ h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); font-size: 
 #rsvp .tba { display: block; margin-top: 1rem; }
 
 /* ---------- RSVP form ---------- */
+.rsvp-section { background: var(--paper-2) var(--noise); }
+.rsvp-card {
+  background: var(--paper) var(--noise);
+  padding: clamp(2rem, 6vw, 3.25rem) clamp(1.4rem, 6vw, 3.5rem);
+  border-top: 4px solid var(--rust);
+  box-shadow: 0 18px 40px rgba(30, 40, 30, 0.14);
+  max-width: 600px; margin: 0 auto;
+}
+.rsvp-card h2 { font-size: clamp(2.8rem, 8vw, 4.2rem); margin-bottom: 0.6rem; }
+.rsvp-lede { font-size: 1.15rem; margin: 0 auto 2rem; max-width: 34ch; }
 .rsvp-form { margin-top: 0.5rem; }
 .rsvp-form fieldset { border: 0; min-width: 0; }
 .field { display: block; margin-bottom: 1.3rem; }

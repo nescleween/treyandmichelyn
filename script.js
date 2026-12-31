@@ -16,7 +16,7 @@ const WEDDING = {
 //               https://treyandmichelyn.com/?rsvp=no#rsvp
 //   sheetUrl: the Google Apps Script "Web app" URL that saves answers to your Sheet.
 const RSVP = {
-  open: false,
+  open: true,
   sheetUrl: "https://script.google.com/macros/s/AKfycbydL-q2wwtdheF6exxtqCJBRObQMo0bhGYSUiCP7xKWqenF5oaQ83pRkpsIBWPrcrM/exec",
 };
 

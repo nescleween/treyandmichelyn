@@ -29,9 +29,9 @@
       <a href="#story">Our Story</a>
       <a href="#day">The Day</a>
       <a href="#travel">Travel</a>
-      <a href="#rsvp">RSVP</a>
       <a href="#faq">FAQ</a>
     </div>
+    <a href="#rsvp" class="nav-rsvp">RSVP</a>
   </nav>
 
   <!-- ===================== HERO ===================== -->
@@ -54,7 +54,8 @@
       </div>
 
       <div class="cta">
-        <button class="btn" id="add-ics">Add to Calendar</button>
+        <a class="btn btn-big" href="#rsvp">RSVP</a>
+        <button class="btn btn-ghost" id="add-ics">Add to Calendar</button>
         <a class="btn btn-ghost" id="add-google" target="_blank" rel="noopener">Google Calendar</a>
       </div>
       <p class="hand note">formal invitation to follow</p>
@@ -68,6 +69,62 @@
   </header>
 
   <main>
+    <!-- ===================== RSVP ===================== -->
+    <section class="section rsvp-section" id="rsvp">
+      <div class="wrap narrow">
+        <div class="rsvp-card">
+          <h2 class="center">RSVP</h2>
+        <!-- ✏️ EDIT: open/close RSVPs in script.js (the RSVP block at the top) -->
+        <p class="center rsvp-lede">Can you make it? Please let us know by <strong>Sunday, May 2, 2027</strong>.</p>
+
+        <div id="rsvp-closed" class="center">
+          <button class="btn" disabled>Opening soon</button>
+        </div>
+
+        <form id="rsvp-form" class="rsvp-form" hidden>
+          <label class="field">
+            <span>Your full name</span>
+            <input name="name" required autocomplete="name" maxlength="120" />
+          </label>
+
+          <fieldset class="field">
+            <legend>Will you be joining us?</legend>
+            <label class="choice"><input type="radio" name="attending" value="Joyfully accepts" required /> Joyfully accepts</label>
+            <label class="choice"><input type="radio" name="attending" value="Regretfully declines" /> Regretfully declines</label>
+          </fieldset>
+
+          <fieldset id="rsvp-coming" class="plain" hidden disabled>
+            <label class="field">
+              <span>Coming with your partner? Their full name <em>(optional)</em></span>
+              <input name="guest2" maxlength="120" />
+            </label>
+
+            <label class="field">
+              <span>A song that'll get you dancing <em>(optional)</em></span>
+              <input name="song" maxlength="200" />
+            </label>
+          </fieldset>
+
+          <label class="field">
+            <span>Anything else? <em>(optional)</em></span>
+            <textarea name="message" rows="3" maxlength="1000"></textarea>
+          </label>
+
+          <!-- hidden from people; catches spam bots -->
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <button class="btn btn-big btn-block" type="submit">Send RSVP</button>
+          <p class="rsvp-status" id="rsvp-status" role="status"></p>
+        </form>
+
+        <div id="rsvp-thanks" class="rsvp-thanks" hidden>
+          <p class="hand" id="rsvp-thanks-title"></p>
+          <p id="rsvp-thanks-text"></p>
+        </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== OUR STORY + PHOTOS ===================== -->
     <section class="section" id="story">
       <div class="wrap story">
@@ -170,68 +227,13 @@
       </div>
     </section>
 
-    <!-- ===================== RSVP + REGISTRY ===================== -->
-    <section class="section alt" id="rsvp">
-      <div class="wrap two-col">
-        <div>
-          <h2>RSVP</h2>
-          <!-- ✏️ EDIT: open/close RSVPs in script.js (the RSVP block at the top) -->
-          <p>Please RSVP by <strong>Sunday, May 2, 2027</strong>.</p>
-
-          <div id="rsvp-closed">
-            <p>RSVPs open soon. Just let us know if you can make it!</p>
-            <button class="btn" disabled>Opening soon</button>
-          </div>
-
-          <form id="rsvp-form" class="rsvp-form" hidden>
-            <p>Can you make it? Let us know below.</p>
-
-            <label class="field">
-              <span>Your full name</span>
-              <input name="name" required autocomplete="name" maxlength="120" />
-            </label>
-
-            <fieldset class="field">
-              <legend>Will you be joining us?</legend>
-              <label class="choice"><input type="radio" name="attending" value="Joyfully accepts" required /> Joyfully accepts</label>
-              <label class="choice"><input type="radio" name="attending" value="Regretfully declines" /> Regretfully declines</label>
-            </fieldset>
-
-            <fieldset id="rsvp-coming" class="plain" hidden disabled>
-              <label class="field">
-                <span>Coming with your partner? Their full name <em>(optional)</em></span>
-                <input name="guest2" maxlength="120" />
-              </label>
-
-              <label class="field">
-                <span>A song that'll get you dancing <em>(optional)</em></span>
-                <input name="song" maxlength="200" />
-              </label>
-            </fieldset>
-
-            <label class="field">
-              <span>Anything else? <em>(optional)</em></span>
-              <textarea name="message" rows="3" maxlength="1000"></textarea>
-            </label>
-
-            <!-- hidden from people; catches spam bots -->
-            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-            <button class="btn" type="submit">Send RSVP</button>
-            <p class="rsvp-status" id="rsvp-status" role="status"></p>
-          </form>
-
-          <div id="rsvp-thanks" class="rsvp-thanks" hidden>
-            <p class="hand" id="rsvp-thanks-title"></p>
-            <p id="rsvp-thanks-text"></p>
-          </div>
-        </div>
-        <div id="registry">
-          <h2>Registry</h2>
-          <p>Having you there is the best gift. For those who've asked, links will be here.</p>
-          <!-- ✏️ EDIT: <a class="btn" href="https://..." target="_blank" rel="noopener">Our Registry</a> -->
-          <p class="tba">Coming soon</p>
-        </div>
+    <!-- ===================== REGISTRY ===================== -->
+    <section class="section alt" id="registry">
+      <div class="wrap narrow center">
+        <h2>Registry</h2>
+        <p>Having you there is the best gift. For those who've asked, links will be here.</p>
+        <!-- ✏️ EDIT: <a class="btn" href="https://..." target="_blank" rel="noopener">Our Registry</a> -->
+        <p class="tba">Coming soon</p>
       </div>
     </section>
 
