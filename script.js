@@ -1,4 +1,4 @@
-// ✏️ EDIT: event details used by the countdown and "Add to Calendar" buttons.
+// ✏️ EDIT: event details used by the countdown and "Google Calendar" button.
 // Until the ceremony time is set, the calendar event is all-day.
 const WEDDING = {
   title: "Trey & Michelyn's Wedding Celebration",
@@ -51,32 +51,6 @@ g.searchParams.set("dates", range.join("/"));
 g.searchParams.set("location", WEDDING.location);
 g.searchParams.set("details", WEDDING.details);
 $("add-google").href = g.toString();
-
-$("add-ics").addEventListener("click", () => {
-  const esc = (s) => s.replace(/[\\,;]/g, (m) => "\\" + m);
-  const dt = timed
-    ? [`DTSTART:${range[0]}`, `DTEND:${range[1]}`]
-    : [`DTSTART;VALUE=DATE:${range[0]}`, `DTEND;VALUE=DATE:${range[1]}`];
-  const ics = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//treyandmichelyn.com//Wedding//EN",
-    "BEGIN:VEVENT",
-    `UID:celebration-${ymd}@treyandmichelyn.com`,
-    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
-    ...dt,
-    `SUMMARY:${esc(WEDDING.title)}`,
-    `LOCATION:${esc(WEDDING.location)}`,
-    `DESCRIPTION:${esc(WEDDING.details)}`,
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-  a.download = "trey-and-michelyn.ics";
-  a.click();
-  URL.revokeObjectURL(a.href);
-});
 
 // ---------- RSVP ----------
 // ?rsvp=yes / ?rsvp=no (from the email) or ?rsvp=preview opens the form.
