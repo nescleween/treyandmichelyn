@@ -10,13 +10,11 @@ const WEDDING = {
 };
 
 // ✏️ EDIT: RSVP settings.
-//   open:     false = the site shows "Opening soon"; true = shows the form to everyone.
-//             Links in the email always open the form, with the answer already picked:
-//               https://treyandmichelyn.com/?rsvp=yes#rsvp
-//               https://treyandmichelyn.com/?rsvp=no#rsvp
 //   sheetUrl: the Google Apps Script "Web app" URL that saves answers to your Sheet.
+//   Links in the email open the form with the answer already picked:
+//     https://treyandmichelyn.com/?rsvp=yes#rsvp
+//     https://treyandmichelyn.com/?rsvp=no#rsvp
 const RSVP = {
-  open: true,
   sheetUrl: "https://script.google.com/macros/s/AKfycbydL-q2wwtdheF6exxtqCJBRObQMo0bhGYSUiCP7xKWqenF5oaQ83pRkpsIBWPrcrM/exec",
 };
 
@@ -53,14 +51,12 @@ g.searchParams.set("details", WEDDING.details);
 $("add-google").href = g.toString();
 
 // ---------- RSVP ----------
-// ?rsvp=yes / ?rsvp=no (from the email) or ?rsvp=preview opens the form.
+// ?rsvp=yes / ?rsvp=no (from the email) pre-picks the answer.
 const fromLink = new URLSearchParams(location.search).get("rsvp");
-if (RSVP.open || fromLink) {
+{
   const form = $("rsvp-form");
   const coming = $("rsvp-coming");
   const status = $("rsvp-status");
-  $("rsvp-closed").hidden = true;
-  form.hidden = false;
 
   // Only ask the extra questions of guests who are coming.
   const update = () => {
