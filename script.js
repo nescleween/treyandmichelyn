@@ -10,14 +10,14 @@ const WEDDING = {
 };
 
 // ✏️ EDIT: RSVP settings.
-//   open:     false = shows "Opening soon"; true = shows the form to everyone.
-//             (Preview it anytime at https://treyandmichelyn.com/?rsvp=preview#rsvp)
+//   open:     false = the site shows "Opening soon"; true = shows the form to everyone.
+//             Links in the email always open the form, with the answer already picked:
+//               https://treyandmichelyn.com/?rsvp=yes#rsvp
+//               https://treyandmichelyn.com/?rsvp=no#rsvp
 //   sheetUrl: the Google Apps Script "Web app" URL that saves answers to your Sheet.
-//   meals:    the meal choices guests pick from.
 const RSVP = {
   open: false,
   sheetUrl: "https://script.google.com/macros/s/AKfycbydL-q2wwtdheF6exxtqCJBRObQMo0bhGYSUiCP7xKWqenF5oaQ83pRkpsIBWPrcrM/exec",
-  meals: ["Meal option 1", "Meal option 2", "Meal option 3"],
 };
 
 const $ = (id) => document.getElementById(id);
@@ -79,37 +79,30 @@ $("add-ics").addEventListener("click", () => {
 });
 
 // ---------- RSVP ----------
-const preview = new URLSearchParams(location.search).get("rsvp") === "preview";
-if (RSVP.open || preview) {
+// ?rsvp=yes / ?rsvp=no (from the email) or ?rsvp=preview opens the form.
+const fromLink = new URLSearchParams(location.search).get("rsvp");
+if (RSVP.open || fromLink) {
   const form = $("rsvp-form");
   const coming = $("rsvp-coming");
-  const guest2Meal = $("guest2-meal");
   const status = $("rsvp-status");
   $("rsvp-closed").hidden = true;
   form.hidden = false;
 
-  // Build the meal choices from the list above.
-  form.querySelectorAll(".meals").forEach((box) => {
-    RSVP.meals.forEach((meal, i) => {
-      const label = document.createElement("label");
-      label.className = "choice";
-      const input = document.createElement("input");
-      input.type = "radio";
-      input.name = box.dataset.name;
-      input.value = meal;
-      input.required = i === 0;
-      label.append(input, " " + meal);
-      box.append(label);
-    });
-  });
+  // Only ask the extra questions of guests who are coming.
+  const update = () => {
+    const yes = form.attending.value === "Joyfully accepts";
+    coming.hidden = !yes;
+    coming.disabled = !yes;
+  };
+  form.addEventListener("input", update);
 
-  // Only ask about meals etc. for guests who are coming;
-  // only ask for a second meal once a second name is typed.
-  const show = (el, on) => { el.hidden = !on; el.disabled = !on; };
-  form.addEventListener("input", () => {
-    show(coming, form.attending.value === "Joyfully accepts");
-    show(guest2Meal, form.guest2.value.trim() !== "");
-  });
+  // Pre-pick the answer they clicked in the email.
+  const picked = { yes: "Joyfully accepts", no: "Regretfully declines" }[fromLink];
+  if (picked) {
+    form.querySelector(`input[name=attending][value="${picked}"]`).checked = true;
+    update();
+    form.elements.namedItem("name").focus({ preventScroll: true });
+  }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
